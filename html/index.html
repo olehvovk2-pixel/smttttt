@@ -3,10 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Email Form</title>
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    
+    <main class="email-page">
+        <section class="email-card" aria-labelledby="email-heading">
+            <div class="email-intro">
+                <p class="eyebrow">Get in touch</p>
+                <h1 id="email-heading">Send us a message</h1>
+                <p>Have a question or want to work together? Fill out the form below.</p>
+            </div>
+
+            <form class="email-form" id="email-form">
+                <div class="form-row">
+                    <div class="field">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" placeholder="Your name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" placeholder="What is this about?" required>
+                </div>
+
+                <div class="field">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="6" placeholder="Write your message here..." required></textarea>
+                </div>
+
+                <button type="submit">Send message</button>
+                <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <script>
+        const form = document.getElementById('email-form');
+        const status = document.getElementById('form-status');
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            status.textContent = 'Thanks! Your message has been submitted.';
+            form.reset();
+        });
+    </script>
 </body>
 </html>
